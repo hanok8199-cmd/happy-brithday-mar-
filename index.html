@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink-1: #fff1f5;
+      --bg-pink-2: #ffe4ec;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --accent: #ec4899;
+      --accent-dark: #db2777;
+      --text-main: #3f1d2b;
+      --text-muted: #7c5263;
+      --border-soft: rgba(236, 72, 153, 0.22);
+      --shadow: 0 20px 50px rgba(219, 39, 119, 0.16);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #fff7fa 0%, var(--bg-pink-1) 45%, var(--bg-pink-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .bunting {
+      position: fixed; top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-around;
+      pointer-events: none; z-index: 2; padding: 0 8px;
+    }
+    .flag {
+      width: 0; height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #fda4af;
+      opacity: 0.75;
+    }
+    .flag:nth-child(even) { border-top-color: #fbcfe8; }
+
+    .clouds {
+      position: fixed; bottom: -24px; left: -10%; width: 120%; height: 96px;
+      background:
+        radial-gradient(circle at 12% 70%, #fff 46px, transparent 48px),
+        radial-gradient(circle at 30% 60%, #fff 56px, transparent 58px),
+        radial-gradient(circle at 50% 75%, #fff 50px, transparent 52px),
+        radial-gradient(circle at 72% 62%, #fff 58px, transparent 60px),
+        radial-gradient(circle at 90% 72%, #fff 48px, transparent 50px);
+      opacity: 0.85; pointer-events: none; z-index: 2;
+    }
+
+    .app {
+      position: relative; z-index: 5;
+      width: 100%; max-width: 430px; min-height: 100dvh;
+      padding: 44px 18px 56px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .screen { display: none; width: 100%; animation: fadeUp 0.35s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .script { font-family: 'Dancing Script', cursive; color: var(--accent-dark); margin: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; border: none; border-radius: 999px;
+      padding: 14px 22px; font-size: 15px; font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, #f472b6, var(--accent-dark));
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.28);
+      cursor: pointer;
+    }
+    .btn.secondary { background: #ffe4ec; color: var(--accent-dark); box-shadow: none; }
+
+    .lock-badge {
+      width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%;
+      background: #ffe4ec; display: grid; place-items: center; font-size: 32px;
+    }
+
+    .pin-input {
+      width: 100%;
+      max-width: 220px;
+      margin: 14px auto 14px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 8px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #fff;
+      border: 2px solid #f472b6;
+      border-radius: 16px;
+      outline: none;
+      display: block;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+    .key {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .key:active { background: #fce7f3; transform: scale(0.96); }
+    .shake { animation: shake 0.32s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .error-msg {
+      color: #be123c;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 18px;
+      margin: 8px 0 0;
+    }
+
+    .avatar-circle {
+      width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%;
+      background: #ffe4ec; display: grid; place-items: center; font-size: 54px;
+      box-shadow: inset 0 0 0 5px #fff;
+    }
+
+    .deck-wrap { position: relative; height: 310px; margin: 18px 0 18px; touch-action: pan-y; }
+    .photo-card {
+      position: absolute; inset: 0; background: #fff; border-radius: 22px;
+      padding: 12px 12px 18px; box-shadow: 0 14px 30px rgba(63, 29, 43, 0.14);
+      display: flex; flex-direction: column; transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    .photo-card img { width: 100%; flex: 1; object-fit: cover; border-radius: 16px; pointer-events: none; }
+    .caption { margin-top: 10px; font-family: 'Dancing Script', cursive; font-size: 24px; color: var(--text-main); }
+
+    .letter-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .letter-body { text-align: left; line-height: 1.68; font-size: 14.5px; color: var(--text-main); min-height: 190px; margin-bottom: 18px; }
+
+    .status-pill {
+      display: inline-block; background: #fce7f3; color: var(--accent-dark);
+      font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin: 8px 0 14px;
+    }
+    .puzzle-box {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden;
+      border: 2px dashed rgba(236, 72, 153, 0.45); position: relative; background: #fff;
+    }
+    .puzzle-preview { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .puzzle-grid {
+      display: none; width: 100%; height: 100%;
+      grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      gap: 3px; padding: 3px; background: #fff;
+    }
+    .puzzle-grid.active { display: grid; }
+    .tile {
+      background-size: 300% 300%; border-radius: 8px; cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .tile.selected { border-color: var(--accent-dark); transform: scale(0.95); }
+    .swaps { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    .confetti {
+      position: fixed; top: -12px; width: 10px; height: 14px; border-radius: 3px;
+      pointer-events: none; z-index: 50; animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105dvh) rotate(720deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="bunting" aria-hidden="true">
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+  </div>
+  <div class="clouds" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- 1. PIN LOCK -->
+    <section class="screen active" id="screen-lock">
+      <div class="card" id="lock-card">
+        <div class="lock-badge">🩷</div>
+        <h1 class="script" style="font-size: 34px;">Unlock Your Surprise</h1>
+        <p style="color: var(--text-muted); font-size: 14px; margin: 6px 0 0;">Enter the 6-digit secret code</p>
+
+        <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" oninput="onPinType(this.value)" />
+
+        <div class="keypad">
+          <button type="button" class="key" onclick="addDigit('1')">1</button>
+          <button type="button" class="key" onclick="addDigit('2')">2</button>
+          <button type="button" class="key" onclick="addDigit('3')">3</button>
+          <button type="button" class="key" onclick="addDigit('4')">4</button>
+          <button type="button" class="key" onclick="addDigit('5')">5</button>
+          <button type="button" class="key" onclick="addDigit('6')">6</button>
+          <button type="button" class="key" onclick="addDigit('7')">7</button>
+          <button type="button" class="key" onclick="addDigit('8')">8</button>
+          <button type="button" class="key" onclick="addDigit('9')">9</button>
+          <button type="button" class="key" onclick="clearPin()">C</button>
+          <button type="button" class="key" onclick="addDigit('0')">0</button>
+          <button type="button" class="key" onclick="delDigit()">⌫</button>
+        </div>
+
+        <p class="error-msg" id="error-msg"></p>
+      </div>
+    </section>
+
+    <!-- 2. HERO -->
+    <section class="screen" id="screen-hero">
+      <div class="card">
+        <div class="avatar-circle">🎂</div>
+        <h1 class="script" style="font-size: 40px;">Happy Birthday, Cutie</h1>
+        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.6; margin: 10px 0 22px;">
+          You fill every day with warmth, laughter, and sweetness. Ready for a little journey?
+        </p>
+        <button class="btn" onclick="goTo('screen-gallery')">Let's explore →</button>
+      </div>
+    </section>
+
+    <!-- 3. GALLERY -->
+    <section class="screen" id="screen-gallery">
+      <div class="card">
+        <h2 class="script" style="font-size: 36px;">Sweet Memories</h2>
+        <div class="status-pill">Swipe or tap photo to see next ✨</div>
+        <div class="deck-wrap" id="deck"></div>
+        <button class="btn" onclick="goTo('screen-letter')">Read My Letter →</button>
+      </div>
+    </section>
+
+    <!-- 4. LETTER -->
+    <section class="screen" id="screen-letter">
+      <div class="card">
+        <div class="letter-meta">
+          <span id="letter-page-label">Page 1 of 2</span>
+          <span>For You</span>
+        </div>
+        <h2 class="script" style="font-size: 34px; margin-bottom: 10px;">Happy Birthday 🎂</h2>
+        <div class="letter-body" id="letter-text"></div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn secondary" id="letter-prev" onclick="changeLetterPage(-1)" style="display:none;">← Back</button>
+          <button class="btn" id="letter-next" onclick="changeLetterPage(1)">Read More →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PUZZLE -->
+    <section class="screen" id="screen-puzzle">
+      <div class="card">
+        <h2 class="script" style="font-size: 36px;">Fix the Picture 🧩</h2>
+        <div class="status-pill" id="puzzle-status">Memorize the image! Shuffling in 3s...</div>
+        <div class="puzzle-box">
+          <img id="puzzle-preview" class="puzzle-preview" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Birthday Cake" />
+          <div class="puzzle-grid" id="puzzle-grid"></div>
+        </div>
+        <div class="swaps" id="puzzle-swaps">Swaps: 0</div>
+        <button class="btn" id="puzzle-next" onclick="goTo('screen-outro')" style="display:none; margin-top:14px;">Continue →</button>
+      </div>
+    </section>
+
+    <!-- 6. OUTRO -->
+    <section class="screen" id="screen-outro">
+      <div class="card">
+        <div class="avatar-circle">🐱</div>
+        <div class="status-pill">ONCE AGAIN</div>
+        <h2 class="script" style="font-size: 38px;">Happy Birthday!</h2>
+        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.6; margin: 10px 0 22px;">
+          Hope this little surprise made you smile today. Wishing you the happiest year ahead!
+        </p>
+        <button class="btn" onclick="resetApp()">↻ Relive it</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SECRET_PIN = '272727';
+
+    function setPinValue(val) {
+      const clean = String(val || '').replace(/\D/g, '').slice(0, 6);
+      const input = document.getElementById('pin-input');
+      input.value = clean;
+      document.getElementById('error-msg').textContent = '';
+
+      if (clean.length === 6) {
+        if (clean === SECRET_PIN) {
+          launchConfetti();
+          setTimeout(() => goTo('screen-hero'), 300);
+        } else {
+          document.getElementById('error-msg').textContent = 'Wrong code, try again';
+          const card = document.getElementById('lock-card');
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          setTimeout(() => { input.value = ''; }, 350);
+        }
+      }
+    }
+
+    function onPinType(val) { setPinValue(val); }
+    function addDigit(d) {
+      const input = document.getElementById('pin-input');
+      if (input.value.length < 6) setPinValue(input.value + d);
+    }
+    function delDigit() {
+      const input = document.getElementById('pin-input');
+      setPinValue(input.value.slice(0, -1));
+    }
+    function clearPin() { setPinValue(''); }
+
+    const memories = [
+      { caption: 'Always close', img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80' },
+      { caption: 'Golden hours', img: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80' },
+      { caption: 'Best laughs', img: 'https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const letterPages = [
+      'Today is a reminder of how special you are. Thank you for bringing so much warmth, kindness, and joy into every moment we share. Every memory with you holds a permanent place in my heart.',
+      'May this new year bring you health, peace, big wins, and endless reasons to smile. Keep shining just the way you are—happy birthday once again!'
+    ];
+    let letterIdx = 0;
+
+    function goTo(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'screen-gallery') renderDeck();
+      if (id === 'screen-letter') renderLetter();
+      if (id === 'screen-puzzle') startPuzzle();
+      if (id === 'screen-outro') launchConfetti();
+    }
+
+    let deckOrder = [];
+    function renderDeck() {
+      const deck = document.getElementById('deck');
+      deckOrder = [...memories];
+      drawDeckCards(deck);
+    }
+
+    function drawDeckCards(deck) {
+      deck.innerHTML = '';
+      deckOrder.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        const depth = deckOrder.length - 1 - idx;
+        card.style.zIndex = idx + 1;
+        card.style.transform = `translateY(${depth * 6}px) scale(${1 - depth * 0.035}) rotate(${(idx % 2 === 0 ? -1.5 : 1.5) * depth}deg)`;
+        card.innerHTML = `<img src="${item.img}" alt="${item.caption}"><div class="caption">${item.caption}</div>`;
+        card.onclick = () => {
+          const popped = deckOrder.pop();
+          deckOrder.unshift(popped);
+          drawDeckCards(deck);
+        };
+        deck.appendChild(card);
+      });
+    }
+
+    function renderLetter() {
+      document.getElementById('letter-page-label').textContent = `Page ${letterIdx + 1} of ${letterPages.length}`;
+      document.getElementById('letter-text').textContent = letterPages[letterIdx];
+      document.getElementById('letter-prev').style.display = letterIdx > 0 ? 'inline-flex' : 'none';
+      document.getElementById('letter-next').textContent = letterIdx < letterPages.length - 1 ? 'Read More →' : 'Fix the Puzzle →';
+    }
+
+    function changeLetterPage(delta) {
+      const next = letterIdx + delta;
+      if (next < 0) return;
+      if (next >= letterPages.length) { goTo('screen-puzzle'); return; }
+      letterIdx = next;
+      renderLetter();
+    }
+
+    let puzzleTimer = null, puzzlePieces = [], selectedTile = null, swapsCount = 0;
+
+    function startPuzzle() {
+      clearTimeout(puzzleTimer);
+      swapsCount = 0; selectedTile = null;
+      document.getElementById('puzzle-swaps').textContent = 'Swaps: 0';
+      document.getElementById('puzzle-next').style.display = 'none';
+      document.getElementById('puzzle-preview').style.display = 'block';
+      const grid = document.getElementById('puzzle-grid');
+      grid.classList.remove('active'); grid.innerHTML = '';
+
+      let left = 3;
+      const status = document.getElementById('puzzle-status');
+      status.textContent = `Memorize the image! Shuffling in ${left}s...`;
+      const tick = () => {
+        left -= 1;
+        if (left > 0) {
+          status.textContent = `Memorize the image! Shuffling in ${left}s...`;
+          puzzleTimer = setTimeout(tick, 1000);
+        } else {
+          setupPuzzleGrid();
+        }
+      };
+      puzzleTimer = setTimeout(tick, 1000);
+    }
+
+    function setupPuzzleGrid() {
+      const imgUrl = document.getElementById('puzzle-preview').src;
+      document.getElementById('puzzle-preview').style.display = 'none';
+      const grid = document.getElementById('puzzle-grid');
+      grid.classList.add('active');
+      document.getElementById('puzzle-status').textContent = 'Tap two pieces to swap them!';
+      puzzlePieces = [0,1,2,3,4,5,6,7,8];
+      do { puzzlePieces.sort(() => Math.random() - 0.5); } while (puzzlePieces.every((v, i) => v === i));
+      renderPuzzleTiles(imgUrl);
+    }
+
+    function renderPuzzleTiles(imgUrl) {
+      const grid = document.getElementById('puzzle-grid');
+      grid.innerHTML = '';
+      puzzlePieces.forEach((pieceIdx, slotIdx) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile' + (selectedTile === slotIdx ? ' selected' : '');
+        const col = pieceIdx % 3, row = Math.floor(pieceIdx / 3);
+        tile.style.backgroundImage = `url("${imgUrl}")`;
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+        tile.onclick = () => {
+          if (document.getElementById('puzzle-next').style.display === 'inline-flex') return;
+          if (selectedTile === null) { selectedTile = slotIdx; renderPuzzleTiles(imgUrl); }
+          else if (selectedTile === slotIdx) { selectedTile = null; renderPuzzleTiles(imgUrl); }
+          else {
+            const temp = puzzlePieces[selectedTile];
+            puzzlePieces[selectedTile] = puzzlePieces[slotIdx];
+            puzzlePieces[slotIdx] = temp;
+            selectedTile = null; swapsCount += 1;
+            document.getElementById('puzzle-swaps').textContent = `Swaps: ${swapsCount}`;
+            renderPuzzleTiles(imgUrl);
+            if (puzzlePieces.every((v, i) => v === i)) {
+              document.getElementById('puzzle-status').textContent = '✓ Picture Fixed! 🎉';
+              document.getElementById('puzzle-next').style.display = 'inline-flex';
+              launchConfetti();
+            }
+          }
+        };
+        grid.appendChild(tile);
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ['#f472b6', '#fb7185', '#facc15', '#c084fc', '#38bdf8'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        el.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+    }
+
+    function resetApp() {
+      letterIdx = 0;
+      setPi
