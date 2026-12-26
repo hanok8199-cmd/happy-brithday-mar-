@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Happy Birthday Marwa 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Fredoka:wght@700&family=Great+Vibes&family=Poppins:wght@400;600;700&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;color:#5a1832;background:#ffe9f3}
+
+/* LOCK SCREEN */
+#lock{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 15%,#fff,#ffe9f3 35%,#ffc4de 70%,#f29dc0)}
+.card{width:min(92vw,390px);padding:28px 20px;border-radius:24px;background:#fffcf9;border:2px solid #d4a24c;box-shadow:0 18px 50px rgba(184,29,88,.3),inset 0 0 0 4px #fff;text-align:center}
+.card h3{font-family:'Cinzel',serif;font-size:1.25rem;color:#b81d58}
+.mname{font-family:'Cinzel',serif;font-weight:900;font-size:2.5rem;letter-spacing:.08em;background:linear-gradient(180deg,#8f1644,#d63273,#d4a24c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scr{font-family:'Great Vibes',cursive;font-size:1.4rem;color:#ff5d8f;margin-bottom:12px}
+input{width:100%;padding:12px;border-radius:12px;border:1.5px solid #d8a34e;text-align:center;font-size:1rem;margin-bottom:10px;outline:none}
+.uBtn{width:100%;padding:12px;border-radius:12px;border:1.5px solid #d4a24c;background:linear-gradient(135deg,#7a163c,#470b21);color:#fae7b4;font-family:'Cinzel',serif;font-weight:700;cursor:pointer}
+.err{font-size:.78rem;color:#c9184a;height:18px;margin-top:4px;font-weight:600}
+.wel{margin-top:10px;padding-top:8px;border-top:1px solid #e8c98a;font-size:.8rem}
+.wel b{display:block;font-family:'Great Vibes',cursive;font-size:1.35rem;color:#b81d58}
+
+/* SCENES */
+.scene{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:14px;text-align:center}
+.scene.on{display:flex;animation:fi .45s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* 1. 3 CANDLES */
+#s1{background:radial-gradient(circle at 50% 35%,#fff,#ffe6f2 40%,#ffb8d8);cursor:pointer}
+.cTitle{font-family:'Great Vibes',cursive;font-size:2.4rem;color:#8f1644;margin-bottom:4px}
+.cSub{font-size:.74rem;font-weight:700;color:#a8174d;letter-spacing:.1em;margin-bottom:20px}
+.cRow{display:flex;gap:26px}
+.cItem{cursor:pointer;transition:.2s;text-align:center;padding:6px}
+.cItem:active{transform:scale(.92)}
+.cFlame{font-size:4.6rem;line-height:1;filter:drop-shadow(0 0 16px #ffbe4d);animation:fl .9s infinite alternate}
+@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.06,.95) rotate(3deg)}}
+.cSmoke{font-size:1.5rem;opacity:0;height:20px}
+.cLab{font-family:'Fredoka',sans-serif;font-size:.7rem;background:#fff;border:1.5px solid #d4a24c;border-radius:20px;padding:2px 10px;display:inline-block}
+.cItem.out .cFlame{filter:grayscale(1) brightness(.8);opacity:.6;animation:none;transform:scale(.92)}
+.cItem.out .cSmoke{animation:sm 1.2s ease-out forwards}
+@keyframes sm{0%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translateY(-45px) scale(1.5)}}
+
+/* 2. BEAR + ARROW + HEART M */
+#s2{background:radial-gradient(circle at 20% 15%,#fff,#fff0f7 35%,#ffc4de);cursor:pointer}
+.bStage{position:relative;width:100%;max-width:460px;height:min(66vh,410px);display:flex;align-items:center;justify-content:center}
+.bBear{position:absolute;left:5%;bottom:6%;font-size:5.2rem;z-index:5;transition:.25s;filter:drop-shadow(0 8px 14px rgba(168,23,77,.22))}
+.bBear.aim{transform:translate(-5px,2px) scale(.95)}
+.bArrow{position:absolute;left:25%;bottom:27%;font-size:2.2rem;z-index:8;cursor:pointer;transform:rotate(-26deg);animation:bob 1.3s infinite}
+@keyframes bob{50%{transform:rotate(-26deg) translate(6px,-3px) scale(1.08)}}
+.bArrow.fly{animation:none;transition:.48s ease-out;transform:translate(150px,-95px) rotate(-6deg) scale(.7);opacity:0}
+.bTarg{position:absolute;left:53%;top:39%;transform:translate(-50%,-50%);width:62px;height:62px;z-index:5;transition:.3s;animation:tb 1.5s infinite}
+@keyframes tb{50%{transform:translate(-50%,-50%) scale(1.14)}}
+.bTarg.hide{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+.bHeart{position:absolute;left:53%;top:39%;width:160px;height:160px;z-index:9;transform:translate(-50%,-50%) scale(0);opacity:0;transition:.6s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 0 20px rgba(255,140,180,.9))}
+.bHeart.show{transform:translate(-50%,-50%) scale(1);opacity:1}
+.bHeart svg{width:100%;height:100%;animation:hb 1.6s ease-in-out infinite alternate}
+@keyframes hb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.bHint{margin-top:6px;font-size:.75rem;font-weight:700;color:#a8174d}
+
+/* 3. CAKE CUT */
+#s3{background:radial-gradient(circle at 50% 18%,#fffdfb,#ffe7f1 48%,#ffbfd9);cursor:pointer}
+.cWrap{position:relative;width:300px;height:260px;display:flex;align-items:center;justify-content:center}
+.cKnife{position:absolute;top:0;right:28px;font-size:3.2rem;z-index:12;opacity:0;transform:rotate(25deg);transition:.5s}
+#s3.cut .cKnife{opacity:1;transform:translate(-125px,125px) rotate(-15deg)}
+.cHalf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:.9s cubic-bezier(.2,.9,.3,1)}
+.cHalf.l{clip-path:inset(0 50% 0 0);transform-origin:right center}
+.cHalf.r{clip-path:inset(0 0 0 50%);transform-origin:left center}
+#s3.cut .cHalf.l{transform:translateX(-22px) rotate(-5deg) translateY(4px)}
+#s3.cut .cHalf.r{transform:translateX(22px) rotate(5deg) translateY(4px)}
+.cCake{width:270px;height:245px;filter:drop-shadow(0 12px 20px rgba(168,23,77,.24))}
+.cMsg{margin-top:4px;font-family:'Great Vibes',cursive;font-size:1.8rem;color:#b81d58;opacity:0;transition:.5s}
+#s3.cut .cMsg{opacity:1}
+
+/* 4. FIREWORKS */
+#s4{background:radial-gradient(circle at 50% 18%,#4a1030,#29071a 55%,#14020b);color:#fff;cursor:pointer}
+.fwMoon{position:absolute;top:26px;right:28px;width:68px;height:68px;border-radius:50%;box-shadow:inset -17px 4px 0 0 #ffe8b0;filter:drop-shadow(0 0 18px #ffd980)}
+.fwT{position:absolute;top:8%;width:100%;z-index:5}
+.fwT .s{font-family:'Great Vibes',cursive;font-size:2.2rem;color:#ffe4f0;text-shadow:0 0 14px #ff5d9e}
+.fwT .n{font-family:'Cinzel',serif;font-weight:900;font-size:1.8rem;letter-spacing:.16em;color:#fae7b4}
+#fwLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.spark{position:absolute;font-size:24px;animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:1}70%{opacity:1}100%{transform:scale(1.9) translate(var(--dx),var(--dy));opacity:0}}
+
+/* 5. CUTE GRID BEAR */
+#s5{background-color:#faf6f2;background-image:linear-gradient(rgba(210,120,150,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(210,120,150,.13) 1px,transparent 1px);background-size:25px 25px;color:#2b2226;cursor:pointer}
+.cuteRow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px}
+.cuteL{width:54%;text-align:left;padding-left:4%}
+.hbH{font-family:'Titan One',cursive;font-size:clamp(2rem,8.5vw,2.9rem);color:#e9f6fa;-webkit-text-stroke:4.5px #2b2226;paint-order:stroke fill;display:inline-block;transform:rotate(-3deg)}
+.hbB{font-family:'Titan One',cursive;font-size:clamp(2.2rem,9.2vw,3.2rem);color:#ff6b81;-webkit-text-stroke:4.5px #2b2226;paint-order:stroke fill;display:block;margin-top:-3px;transform:rotate(-2deg)}
+.pillM{display:inline-block;margin-top:10px;background:#ff788e;border:2.5px solid #2b2226;border-radius:40px;padding:5px 18px;font-family:'Fredoka',sans-serif;font-weight:700;box-shadow:0 3px 0 #2b2226}
+.cuteR{width:46%;display:flex;flex-direction:column;align-items:center}
+.bCirc{width:clamp(140px,40vw,190px);height:clamp(140px,40vw,190px);border-radius:50%;border:3px solid #2b2226;background:#fffdf9;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(43,34,38,.2);font-size:4.2rem}
+.pillC{margin-top:-8px;background:#ff788e;border:2.5px solid #2b2226;border-radius:40px;padding:4px 18px;font-family:'Fredoka',sans-serif;font-weight:700;box-shadow:0 3px 0 #2b2226;z-index:5}
+
+/* 6. 5 DUAS */
+#s6{background:radial-gradient(circle at 50% 15%,#fff5fa,#ffd6ea 50%,#ff9fc6);overflow-y:auto;padding:16px 12px}
+.bWrap{width:min(95vw,450px);margin:auto}
+.bScr{font-family:'Great Vibes',cursive;font-size:2.1rem;color:#a8174d}
+.bWrap h2{font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:.12em;color:#8f1644;margin:2px 0 6px}
+.bSub{font-size:.75rem;color:#8f3558;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dbox{background:linear-gradient(160deg,#fffdfb,#ffe7f2);border:2px solid #d4a24c;border-radius:18px;padding:12px 9px;color:#5a1832;cursor:pointer;box-shadow:0 8px 20px rgba(184,29,88,.18);text-align:center}
+.dbox:nth-child(5){grid-column:1/-1}
+.dbox .cover{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dbox.open .cover{display:none}
+.dbox .ico{font-size:1.6rem}
+.dbox .ttl{font-family:'Fredoka',sans-serif;font-weight:700;font-size:.8rem;color:#a8174d}
+.dbox .tap{font-size:.62rem;background:#ff6b96;color:#fff;padding:2px 8px;border-radius:20px}
+.dbox .body{display:none}
+.dbox.open .body{display:block}
+.dbox .body h4{font-family:'Cinzel',serif;font-size:.78rem;color:#b81d58;margin-bottom:4px}
+.dbox .body p{font-size:.72rem;line-height:1.48;color:#5a1832}
+
+/* 7. FINAL DUA */
+#s7{background:radial-gradient(circle at 50% 18%,#fffdfb,#ffe8f3 45%,#ffbcd8);overflow-y:auto;padding:16px 12px}
+.envHint{font-family:'Great Vibes',cursive;font-size:1.45rem;color:#b81d58;margin-bottom:8px}
+.envWrap{width:min(84vw,315px);cursor:pointer;filter:drop-shadow(0 14px 26px rgba(168,23,77,.3));animation:floatE 2.6s infinite alternate}
+@keyframes floatE{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.envWrap svg{width:100%;display:block}
+.duaCard{display:none;width:min(94vw,445px);padding:24px 18px;border-radius:26px;background:linear-gradient(165deg,#fffdfb,#fff0f7);border:2.5px solid #d4a24c;box-shadow:0 20px 60px rgba(168,23,77,.3),inset 0 0 0 5px #fff;text-align:center;color:#5a1832}
+.duaCard.show{display:block;animation:popIn .7s cubic-bezier(.2,1.2,.4,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:none}}
+.dHead{font-family:'Great Vibes',cursive;font-size:2rem;color:#b81d58;margin-bottom:6px}
+.dTxt{font-size:.9rem;line-height:1.85;white-space:pre-line;color:#52162e;margin-bottom:12px}
+.dBd{font-family:'Great Vibes',cursive;font-size:1.95rem;color:#d63273;margin-bottom:10px}
+.dSig{padding-top:10px;border-top:1px dashed #d4a24c}
+.dSig span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#96546d;display:block}
+.dSig b{font-family:'Great Vibes',cursive;font-size:2.2rem;color:#a8174d;font-weight:400}
+</style>
+</head>
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+  <div class="card">
+    <div>🎉🎉 🎈</div>
+    <h3>HAPPY BIRTHDAY 🎂</h3>
+    <div class="mname">MARWA</div>
+    <div class="scr">Salgirah Mubarak Ho</div>
+    <form id="frm">
+      <input type="password" id="pass" placeholder="Password..." required>
+      <button type="submit" class="uBtn">UNLOCK SURPRISE ♥</button>
+    </form>
+    <div class="err" id="err"></div>
+    <div class="wel"><b>خوش آمدید</b><strong>WELCOME</strong><br>🎈🎉 Special Birthday World for Marwa 🎈🎉</div>
+  </div>
+</div>
+
+<!-- 1. CANDLES -->
+<section class="scene on" id="s1">
+  <div class="cTitle">Make a Wish ✨</div>
+  <div class="cSub">🕯️ Tap the 3 Candles to Blow Them Out 🕯️</div>
+  <div class="cRow">
+    <div class="cItem"><div class="cSmoke">💨</div><div class="cFlame">🕯️</div><div class="cLab">Candle 1</div></div>
+    <div class="cItem"><div class="cSmoke">💨</div><div class="cFlame">🕯️</div><div class="cLab">Candle 2</div></div>
+    <div class="cItem"><div class="cSmoke">💨</div><div class="cFlame">🕯️</div><div class="cLab">Candle 3</div></div>
+  </div>
+</section>
+
+<!-- 2. BEAR + ARROW + HEART M -->
+<section class="scene" id="s2">
+  <div class="bStage">
+    <div class="bBear" id="bear">🐻</div>
+    <svg class="bTarg" id="targ" viewBox="0 0 60 60">
+      <circle cx="30" cy="30" r="24" fill="none" stroke="#d4a24c" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <circle cx="30" cy="30" r="14" fill="none" stroke="#e03274" stroke-width="2.4"/>
+      <circle cx="30" cy="30" r="4.5" fill="#e03274"/>
+    </svg>
+    <div class="bHeart" id="bigHeart">
+      <svg viewBox="0 0 120 120">
+        <defs><radialGradient id="hg" cx="35%" cy="30%"><stop offset="0%" stop-color="#ff9ebb"/><stop offset="55%" stop-color="#e03274"/><stop offset="100%" stop-color="#8f1644"/></radialGradient></defs>
+        <path d="M60 108 C60 108 10 74 10 38 C10 18 25 8 40 8 C50 8 57 14 60 22 C63 14 70 8 80 8 C95 8 110 18 110 38 C110 74 60 108 60 108 Z" fill="url(#hg)" stroke="#fff4d8" stroke-width="4"/>
+        <text x="60" y="73" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="44" fill="#fff4d8" stroke="#8f1644" stroke-width="2">M</text>
+      </svg>
+    </div>
+    <div class="bArrow" id="arrow">🏹</div>
+  </div>
+  <div class="bHint">Tap Arrow or anywhere to shoot 💘</div>
+</section>
+
+<!-- 3. CAKE -->
+<section class="scene" id="s3">
+  <div class="cWrap">
+    <div class="cKnife">🔪</div>
+    <div class="cHalf l">
+      <svg class="cCake" viewBox="0 0 340 300">
+        <defs><linearGradient id="gs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae7b4"/><stop offset="50%" stop-color="#d4a24c"/><stop offset="100%" stop-color="#a87624"/></linearGradient></defs>
+        <ellipse cx="170" cy="276" rx="148" ry="16" fill="url(#gs1)"/><ellipse cx="170" cy="272" rx="130" ry="11" fill="#fff4d8"/>
+        <rect x="34" y="200" width="272" height="68" rx="16" fill="#ffe7f1" stroke="#e6a8c2" stroke-width="1.5"/>
+        <path d="M34 212 Q58 194 86 210 Q112 226 142 206 Q170 190 200 208 Q230 226 256 208 Q284 192 306 212 L306 200 L34 200 Z" fill="#cf2d70"/>
+        <rect x="34" y="242" width="272" height="8" fill="url(#gs1)"/>
+        <rect x="76" y="136" width="188" height="64" rx="14" fill="#fff8fb" stroke="#e6b85c" stroke-width="1.5"/>
+        <path d="M76 150 Q100 132 128 148 Q156 164 170 148 Q186 132 214 148 Q242 164 264 150 L264 136 L76 136 Z" fill="#9a1a4c"/>
+        <rect x="114" y="86" width="112" height="50" rx="12" fill="#fffdf9" stroke="#d4a24c" stroke-width="1.6"/>
+        <path d="M114 96 Q134 82 154 96 Q174 108 194 94 Q212 82 226 96 L226 86 L114 86 Z" fill="#e03274"/>
+        <circle cx="170" cy="48" r="22" fill="#d4a24c" stroke="#fff4d8" stroke-width="2"/>
+        <text x="170" y="55" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="19" fill="#fffaf0">M</text>
+        <text x="170" y="64" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="12.5" fill="#a8174d">HAPPY BDAY</text>
+        <rect x="134" y="24" width="9" height="42" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+        <rect x="165" y="14" width="10" height="50" rx="5" fill="#fff" stroke="#d4a24c" stroke-width="1.5"/>
+        <rect x="197" y="24" width="9" height="42" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+        <circle cx="138.5" cy="14" r="6" fill="#ffb703"/><circle cx="170" cy="4" r="7" fill="#ffb703"/><circle cx="201.5" cy="14" r="6" fill="#ffb703"/>
+      </svg>
+    </div>
+    <div class="cHalf r">
+      <svg class="cCake" viewBox="0 0 340 300">
+        <defs><linearGradient id="gs2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fae7b4"/><stop offset="50%" stop-color="#d4a24c"/><stop offset="100%" stop-color="#a87624"/></linearGradient></defs>
+        <ellipse cx="170" cy="276" rx="148" ry="16" fill="url(#gs2)"/><ellipse cx="170" cy="272" rx="130" ry="11" fill="#fff4d8"/>
+        <rect x="34" y="200" width="272" height="68" rx="16" fill="#ffe7f1" stroke="#e6a8c2" stroke-width="1.5"/>
+        <path d="M34 212 Q58 194 86 210 Q112 226 142 206 Q170 190 200 208 Q230 226 256 208 Q284 192 306 212 L306 200 L34 200 Z" fill="#cf2d70"/>
+        <rect x="34" y="242" width="272" height="8" fill="url(#gs2)"/>
+        <rect x="76" y="136" width="188" height="64" rx="14" fill="#fff8fb" stroke="#e6b85c" stroke-width="1.5"/>
+        <path d="M76 150 Q100 132 128 148 Q156 164 170 148 Q186 132 214 148 Q242 164 264 150 L264 136 L76 136 Z" fill="#9a1a4c"/>
+        <rect x="114" y="86" width="112" height="50" rx="12" fill="#fffdf9" stroke="#d4a24c" stroke-width="1.6"/>
+        <path d="M114 96 Q134 82 154 96 Q174 108 194 94 Q212 82 226 96 L226 86 L114 86 Z" fill="#e03274"/>
+        <circle cx="170" cy="48" r="22" fill="#d4a24c" stroke="#fff4d8" stroke-width="2"/>
+        <text x="170" y="55" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="19" fill="#fffaf0">M</text>
+        <text x="170" y="64" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="12.5" fill="#a8174d">HAPPY BDAY</text>
+        <rect x="134" y="24" width="9" height="42" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+        <rect x="165" y="14" width="10" height="50" rx="5" fill="#fff" stroke="#d4a24c" stroke-width="1.5"/>
+        <rect x="197" y="24" width="9" height="42" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+        <circle cx="138.5" cy="14" r="6" fill="#ffb703"/><circle cx="170" cy="4" r="7" fill="#ffb703"/><circle cx="201.5" cy="14" r="6" fill="#ffb703"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cMsg">Cake Cut! 🎂</div>
+</section>
+
+<!-- 4. FIREWORKS -->
+<section class="scene" id="s4">
+  <div class="fwMoon"></div>
+  <div class="fwT"><div class="s">Atishfishah-e-Muhabbat</div><div class="n">MARWA</div></div>
+  <div id="fwLayer"></div>
+</section>
+
+<!-- 5. CUTE BEAR -->
+<section class="scene" id="s5">
+  <div class="cuteRow">
+    <div class="cuteL">
+      <span class="hbH">Happy</span>
+      <span class="hbB">Birthday</span>
+      <div class="pillM">★ &nbsp;Marwa&nbsp; ★</div>
+    </div>
+    <div class="cuteR">
+      <div class="bCirc">🐻</div>
+      <div class="pillC">♥ &nbsp;Cutie&nbsp; ♥</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 5 DUAS -->
+<section class="scene" id="s6">
+  <div class="bWrap">
+    <div class="bScr">5 Special Duas</div>
+    <h2>FOR MARWA ✨</h2>
+    <p class="bSub">Tap each box to open your special blessing 💝</p>
+    <div class="grid">
+      <div class="dbox"><div class="cover"><span class="ico">🎆</span><span class="ttl">Happiness &amp; Celebration</span><span class="tap">Tap to Open</span></div><div class="body"><h4>🎆 Joy &amp; Fireworks</h4><p>May your days be filled with celebration, laughter, and fireworks of joy.</p></div></div>
+      <div class="dbox"><div class="cover"><span class="ico">🏆</span><span class="ttl">Success &amp; Bright Future</span><span class="tap">Tap to Open</span></div><div class="body"><h4>🏆 Success &amp; Pride</h4><p>May Allah bless you with great success in every step you take.</p></div></div>
+      <div class="dbox"><div class="cover"><span class="ico">💖</span><span class="ttl">Good Health &amp; Protection</span><span class="tap">Tap to Open</span></div><div class="body"><h4>💖 Health &amp; Wellness</h4><p>Wishing you strong health, a peaceful heart, and a long blessed life.</p></div></div>
+      <div class="dbox"><div class="cover"><span class="ico">🌙</span><span class="ttl">Peace &amp; Tranquility</span><span class="tap">Tap to Open</span></div><div class="body"><h4>🌙 Sukoon &amp; Peace</h4><p>May your heart always find calmness and every night bring sweet dreams.</p></div></div>
+      <div class="dbox"><div class="cover"><span class="ico">🌟</span><span class="ttl">Dreams Come True &amp; Endless Love</span><span class="tap">Tap to Open</span></div><div class="body"><h4>🌟 Dreams &amp; Endless Love</h4><
