@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Marwa | A Birthday Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Poppins,sans-serif;color:#fff;display:grid;place-items:center;padding:22px;overflow:hidden;background:radial-gradient(circle at 20% 20%,#ffe2ed 0,transparent 30%),radial-gradient(circle at 80% 75%,#f6c7d8 0,transparent 32%),linear-gradient(135deg,#4b183c,#9e426c 52%,#3c173d)}
+.glow{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(70px);opacity:.28;background:#ffd3a1;animation:float 8s ease-in-out infinite alternate;pointer-events:none}.g1{top:-100px;left:-80px}.g2{bottom:-120px;right:-80px;background:#ff8dbb;animation-delay:2s}
+@keyframes float{to{transform:translate(70px,55px) scale(1.2)}}
+.panel{position:relative;width:min(100%,480px);padding:36px 25px 30px;text-align:center;border:1px solid rgba(255,224,185,.65);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07));box-shadow:0 25px 80px #1b071d80,inset 0 1px 0 #ffffff55;backdrop-filter:blur(16px)}
+.top{font-size:14px;letter-spacing:3px;color:#ffe5bd;font-weight:700}.crown{font-size:34px;margin:10px 0 0}.name{font:clamp(55px,14vw,78px) 'Playfair Display',serif;line-height:1.1;margin:8px 0;background:linear-gradient(90deg,#fff1c8,#f6c36f,#fff4d7);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 7px 25px #f5b85b35}.script{font:38px 'Great Vibes',cursive;color:#ffe1ed;margin:0 0 24px}
+.hint{font-size:12px;color:#ffe6ee;letter-spacing:1.5px;margin:0 0 9px}.passwrap{display:flex;align-items:center;gap:8px;background:#fff;color:#74324e;border-radius:15px;padding:5px 8px 5px 16px;box-shadow:0 8px 25px #27091f40}
+input{width:100%;min-width:0;border:0;outline:0;padding:12px 0;font:600 15px Poppins;color:#74324e;background:transparent;letter-spacing:2px}
+.eye{border:0;background:#fbe5ee;border-radius:10px;padding:10px;cursor:pointer;font-size:17px}
+.unlock{width:100%;margin-top:14px;padding:15px;border:0;border-radius:15px;background:linear-gradient(100deg,#f7c66f,#ffe8b0,#e9a94e);color:#57243b;font-weight:800;letter-spacing:1.3px;font-size:14px;cursor:pointer;box-shadow:0 9px 25px #16081755;transition:.2s}.unlock:active{transform:scale(.98)}
+.error{min-height:23px;color:#ffe0e8;font-size:12px;margin:10px 0 0}.welcome{margin-top:25px;font-size:13px;line-height:1.9;color:#ffe6ef}.welcome b{color:#ffe0a3}.spark{position:absolute;color:#ffe7ae;animation:twinkle 2s infinite alternate}.s1{top:22px;left:24px}.s2{top:60px;right:25px;animation-delay:.7s}.s3{bottom:28px;right:35px;animation-delay:1.2s}@keyframes twinkle{to{opacity:.25;transform:scale(.7) rotate(30deg)}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="panel">
+<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+<div class="top">🎉 A LITTLE WORLD MADE JUST FOR YOU 🎂</div>
+<div class="crown">👑</div>
+<h1 class="name">MARWA</h1>
+<p class="script">Salgirah Mubarak Ho</p>
+<p class="hint">🔐 ENTER YOUR SECRET PASSWORD</p>
+<div class="passwrap"><input id="password" type="password" placeholder="Enter secret password" autocomplete="off"><button class="eye" id="toggle" type="button" aria-label="Show password">👁️</button></div>
+<button class="unlock" onclick="unlock()">UNLOCK YOUR SURPRISE ♥</button>
+<div class="error" id="error" aria-live="polite"></div>
+<div class="welcome">خوش آمدید · WELCOME<br><b>🎈 Your Special Birthday World 🎈</b><br>Made with love, just for Marwa 💗</div>
+</main>
+<script>
+const pass=document.getElementById('password');
+document.getElementById('toggle').addEventListener('click',()=>{pass.type=pass.type==='password'?'text':'password'});
+function unlock(){if(pass.value==='Marwa27'){location.href='start.html'}else{document.getElementById('error').textContent='💔 Galat Password! Sahi password: Marwa27';pass.focus()}}
+pass.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body></html>
