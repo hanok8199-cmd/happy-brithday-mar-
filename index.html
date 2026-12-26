@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Happy Birthday Marwa 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Poppins',sans-serif;color:#5a1832;background:radial-gradient(circle at 20% 15%,#fff,#ffe9f3 35%,#ffc4de 70%,#f29dc0)}
+.card{position:relative;width:min(92vw,390px);padding:30px 22px 24px;border-radius:26px;background:rgba(255,252,250,.96);border:2px solid #d4a24c;box-shadow:0 20px 60px rgba(184,29,88,.28),inset 0 0 0 5px #fff;text-align:center}
+.card::before{content:'';position:absolute;inset:9px;border:1px dashed #d4a24c;border-radius:18px;pointer-events:none}
+.em{font-size:1.25rem;letter-spacing:.15em;margin-bottom:4px}
+.hbt{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(1.25rem,5.2vw,1.6rem);color:#b81d58}
+.mname{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.2rem,9vw,3rem);letter-spacing:.1em;margin:6px 0 2px;background:linear-gradient(180deg,#8f1644,#d63273 55%,#d4a24c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scr{font-family:'Great Vibes',cursive;font-size:1.5rem;color:#ff5d8f;margin-bottom:14px}
+input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #d8a34e;background:#fffdf9;font-size:1rem;color:#5a1832;text-align:center;outline:none;margin-bottom:12px}
+.uBtn{width:100%;padding:14px;border-radius:12px;border:1.5px solid #d4a24c;background:linear-gradient(135deg,#7a163c,#470b21);color:#fae7b4;font-family:'Cinzel',serif;font-weight:700;font-size:.95rem;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 22px rgba(122,22,60,.35)}
+.err{min-height:20px;margin-top:8px;font-size:.82rem;color:#c9184a;font-weight:600}
+.wel{margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,162,76,.45)}
+.ur{font-family:'Great Vibes',cursive;font-size:1.45rem;color:#b81d58;line-height:1.1}
+.wt{font-family:'Cinzel',serif;font-weight:800;font-size:.95rem;letter-spacing:.22em}
+.wn{font-size:.72rem;color:#8a4a62;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="em">🎉🎉 🎈</div>
+  <div class="hbt">HAPPY BIRTHDAY 🎂</div>
+  <div class="mname">MARWA</div>
+  <div class="scr">Salgirah Mubarak Ho</div>
+
+  <input type="password" id="pass" placeholder="Password..." autocomplete="off">
+  <button type="button" class="uBtn" onclick="unlock()">UNLOCK SURPRISE ♥</button>
+  <div class="err" id="err"></div>
+
+  <div class="wel">
+    <div class="ur">خوش آمدید</div>
+    <div class="wt">WELCOME</div>
+    <div class="wn">🎈🎉 Special Birthday World for Marwa 🎈🎉</div>
+  </div>
+</div>
+
+<script>
+function unlock(){
+  var v = document.getElementById('pass').value.trim();
+  if(v === 'Marwa27'){
+    document.getElementById('err').textContent = '';
+    window.location.href = 'start.html?v=' + Date.now();
+  } else {
+    document.getElementById('err').textContent = '💔 Galat Password! Sahi password: Marwa27';
+    document.getElementById('pass').value = '';
+  }
+}
+document.getElementById('pass').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); unlock(); }
+});
+</script>
+</body>
+</html>
