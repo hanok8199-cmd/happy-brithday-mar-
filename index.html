@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Birthday Marwa 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@700&family=Great+Vibes&family=Poppins:wght@400;600;700&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;color:#5a1832;background:radial-gradient(circle at 20% 15%,#fff 0%,#ffe9f3 35%,#ffc4de 70%,#f29dc0 100%)}
+
+/* LOCK SCREEN */
+#lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 15%,#fff 0%,#ffe9f3 35%,#ffc4de 70%,#f29dc0 100%)}
+.card{position:relative;width:min(92vw,410px);padding:30px 22px 24px;border-radius:26px;background:rgba(255,252,250,.95);border:2px solid #d4a24c;box-shadow:0 20px 60px rgba(184,29,88,.28),inset 0 0 0 5px #fff;text-align:center}
+.card::before{content:'';position:absolute;inset:9px;border:1px dashed #d4a24c;border-radius:18px;pointer-events:none}
+.em{font-size:1.25rem;letter-spacing:.15em;margin-bottom:4px}
+.hbt{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(1.25rem,5.4vw,1.65rem);color:#b81d58}
+.mname{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.2rem,9vw,3rem);letter-spacing:.1em;margin:6px 0 2px;background:linear-gradient(180deg,#8f1644,#d63273 55%,#d4a24c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:'Great Vibes',cursive;font-size:1.5rem;color:#ff5d8f;margin-bottom:14px}
+.plab{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8f3558;margin-bottom:6px}
+.ibox{position:relative;margin-bottom:10px}
+input{width:100%;padding:13px 42px 13px 14px;border-radius:12px;border:1.5px solid #d8a34e;background:#fffdf9;font-size:.95rem;color:#5a1832;text-align:center;outline:none}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:transparent;cursor:pointer;font-size:1rem}
+.uBtn{width:100%;padding:13px;border-radius:12px;border:1.5px solid #d4a24c;background:linear-gradient(135deg,#7a163c,#470b21);color:#fae7b4;font-family:'Cinzel',serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 22px rgba(122,22,60,.35)}
+.err{min-height:18px;margin-top:6px;font-size:.78rem;color:#c9184a;font-weight:600}
+.wel{margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,162,76,.45)}
+.wel .ur{font-family:'Great Vibes',cursive;font-size:1.45rem;color:#b81d58;line-height:1.1}
+.wel .wt{font-family:'Cinzel',serif;font-weight:800;font-size:.95rem;letter-spacing:.22em}
+.wel .wn{font-size:.72rem;color:#8a4a62;margin-top:2px}
+
+/* SCENES */
+.scene{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;overflow:hidden;padding:14px}
+.scene.active{display:flex;animation:fade .45s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* 1. BOUQUET */
+#s1{background:radial-gradient(circle at 50% 35%,#fff 0%,#ffe4f1 35%,#ffb5d6 75%,#e67aa6 100%);cursor:pointer}
+.bqT{position:absolute;bottom:26px;left:0;width:100%;text-align:center;font-family:'Great Vibes',cursive;font-size:2.5rem;color:#8f1644;text-shadow:0 2px 12px #fff;z-index:5;pointer-events:none}
+.bqS{position:absolute;bottom:10px;left:0;width:100%;text-align:center;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.24em;color:#a8174d;z-index:5;pointer-events:none}
+
+/* 2. BEAR + ARROW + HEART M */
+#s2{background:radial-gradient(circle at 20% 15%,#fff 0%,#fff0f7 30%,#ffd3e8 65%,#ffb3d3 100%);cursor:pointer}
+.cl{position:absolute;background:rgba(255,255,255,.82);border-radius:50px;z-index:2;pointer-events:none}
+.cl1{width:110px;height:32px;top:14%;left:5%}.cl2{width:90px;height:26px;top:24%;right:6%}
+.bunt{position:absolute;top:0;width:140px;height:70px;z-index:3;pointer-events:none}
+.bunt.l{left:0}.bunt.r{right:0;transform:scaleX(-1)}
+.bal{position:absolute;width:38px;height:48px;border-radius:50%;z-index:3;pointer-events:none;box-shadow:inset 5px 5px 8px rgba(255,255,255,.6)}
+.bal1{left:8%;top:32%;background:radial-gradient(circle at 35% 30%,#ffb3cd,#ff5d96)}
+.bal2{right:8%;top:30%;background:radial-gradient(circle at 35% 30%,#ffefb8,#e6b452)}
+.meadow{position:absolute;bottom:-10px;left:0;width:100%;height:105px;z-index:3;pointer-events:none}
+.mSvg{position:absolute;left:52%;top:41%;width:128px;height:128px;transform:translate(-50%,-50%) scale(0);z-index:8;opacity:0;transition:.5s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 0 18px rgba(255,220,130,.95))}
+.mSvg.show{opacity:1;transform:translate(-50%,-50%) scale(1);animation:mp 1.8s ease-in-out infinite alternate}
+@keyframes mp{to{transform:translate(-50%,-50%) scale(1.07)}}
+.bear{position:absolute;left:5%;bottom:7%;width:158px;height:180px;z-index:9;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(168,23,77,.24))}
+.bear.pull{transform:translate(-5px,2px) scale(.97)}
+.targ{position:absolute;left:52%;top:41%;width:58px;height:58px;transform:translate(-50%,-50%);z-index:7;pointer-events:none;animation:tb 1.5s ease-in-out infinite}
+@keyframes tb{50%{transform:translate(-50%,-50%) scale(1.14)}}
+.targ.hide{opacity:0;transition:.3s}
+.arBtn{position:absolute;left:22%;top:56%;width:120px;height:36px;z-index:10;cursor:pointer;transform:rotate(-28deg);animation:ab 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(214,50,115,.5))}
+@keyframes ab{50%{transform:rotate(-28deg) translate(6px,-2px) scale(1.08)}}
+
+/* 3. CAKE */
+#s3{background:radial-gradient(circle at 50% 20%,#fffdfb 0%,#ffe7f1 48%,#ffbfd9 100%)}
+.cCard{position:relative;width:min(94vw,450px);padding:16px 12px;border-radius:28px;background:rgba(255,253,250,.95);border:2.5px solid #d4a24c;box-shadow:0 20px 55px rgba(184,29,88,.25),inset 0 0 0 5px #fff;display:flex;align-items:center;justify-content:center}
+.cSvg{width:100%;max-width:330px;height:auto;display:block}
+.knife{position:absolute;right:8px;top:4px;width:74px;height:140px;z-index:15;opacity:0;transform:translate(36px,-30px) rotate(24deg);transition:.45s}
+#s3.cutting .knife{opacity:1;transform:translate(-88px,42px) rotate(8deg)}
+#s3.slicing .knife{opacity:1;transform:translate(-125px,150px) rotate(-12deg)}
+#s3.cut .knife{opacity:0}
+.cWhole{transition:opacity .35s}
+#s3.slicing .cWhole{opacity:0}
+.cSplit{opacity:0;transition:opacity .35s}
+#s3.cut .cSplit{opacity:1}
+#s3.cut .flame,#s3.slicing .flame{opacity:0;transition:.3s}
+
+/* 4. FIREWORKS */
+#s4{background:radial-gradient(circle at 50% 20%,#35091d 0%,#17030f 55%,#070106 100%);cursor:pointer}
+.fwT{position:absolute;top:7%;left:0;width:100%;text-align:center;z-index:5;pointer-events:none}
+.fwS{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,7.5vw,2.6rem);color:#ffe4f0;text-shadow:0 0 18px rgba(255,110,175,.85)}
+.fwN{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(1.5rem,6vw,2.1rem);letter-spacing:.16em;background:linear-gradient(180deg,#fff8e0,#f0be58 58%,#ff8bb4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 5. CUTE BEAR GRID */
+#s5{background-color:#faf6f2;background-image:linear-gradient(rgba(210,120,150,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(210,120,150,.12) 1px,transparent 1px);background-size:25px 25px;color:#2b2226;cursor:pointer}
+.cWrap{position:relative;width:100%;max-width:520px;height:min(95vh,580px);display:flex;align-items:center;justify-content:center}
+.cL{width:54%;padding-left:4%;position:relative;z-index:4}
+.hbH{font-family:'Titan One',cursive;font-size:clamp(2rem,8.5vw,3rem);color:#e9f6fa;-webkit-text-stroke:4.5px #2b2226;paint-order:stroke fill;display:inline-block;transform:rotate(-3deg);filter:drop-shadow(3px 4px 0 #2b2226)}
+.hbB{font-family:'Titan One',cursive;font-size:clamp(2.1rem,9vw,3.2rem);color:#ff6b81;-webkit-text-stroke:4.5px #2b2226;paint-order:stroke fill;display:block;transform:rotate(-2deg);filter:drop-shadow(3px 4px 0 #2b2226);margin-top:-4px}
+.mPill{display:inline-block;margin-top:12px;background:#ff788e;border:2.5px solid #2b2226;border-radius:40px;padding:5px 18px;font-family:'Fredoka',sans-serif;font-weight:700;box-shadow:0 3px 0 #2b2226}
+.cR{width:46%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:4}
+.bCirc{width:clamp(140px,40vw,200px);height:clamp(140px,40vw,200px);border-radius:50%;border:3px solid #2b2226;background:#fffdf9;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(43,34,38,.2)}
+.cPill{margin-top:-8px;background:#ff788e;border:2.5px solid #2b2226;border-radius:40px;padding:4px 18px;font-family:'Fredoka',sans-serif;font-weight:700;box-shadow:0 3px 0 #2b2226;z-index:5}
+
+/* 6. 5 DUA BOXES */
+#s6{background:radial-gradient(circle at 50% 12%,#591129 0%,#2c0614 55%,#100208 100%);color:#fff;overflow-y:auto;padding:16px 12px}
+.bWrap{width:min(95vw,460px);text-align:center;position:relative;z-index:4}
+.bScr{font-family:'Great Vibes',cursive;font-size:2.2rem;color:#ffe2ee}
+.bWrap h2{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.12em;color:#f5d287;margin:2px 0 8px}
+.bSub{font-size:.78rem;color:#e5b7c8;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dbox{background:linear-gradient(160deg,#fffdf9,#ffebf3);border:2px solid #d4a24c;border-radius:18px;padding:12px 8px;color:#5a1832;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center}
+.dbox:nth-child(5){grid-column:1/-1}
+.dbox .cover{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dbox.open .cover{display:none}
+.dbox .ico{font-size:1.6rem}
+.dbox .ttl{font-family:'Fredoka',sans-serif;font-weight:700;font-size:.82rem;color:#a8174d}
+.dbox .tap{font-size:.64rem;background:#ff6b96;color:#fff;padding:2px 9px;border-radius:20px}
+.dbox .body{display:none}
+.dbox.open .body{display:block}
+.dbox .body h4{font-family:'Cinzel',serif;font-size:.8rem;color:#b81d58;margin-bottom:4px}
+.dbox .body p{font-size:.74rem;line-height:1.5;color:#5a1832}
+
+/* 7. FINAL DUA ENVELOPE */
+#s7{background:radial-gradient(circle at 50% 18%,#fffdfb 0%,#ffe8f3 45%,#ffbcd8 100%);overflow-y:auto;padding:16px 12px}
+.envHint{font-family:'Great Vibes',cursive;font-size:1.45rem;color:#b81d58;margin-bottom:8px;text-align:center}
+.envWrap{position:relative;width:min(85vw,330px);height:220px;cursor:pointer;filter:drop-shadow(0 16px 28px rgba(168,23,77,.35));transition:.45s}
+.envWrap svg{width:100%;height:100%}
+.duaCard{display:none;width:min(94vw,450px);padding:26px 20px;border-radius:26px;background:linear-gradient(165deg,#fffdfb,#fff0f7);border:2.5px solid #d4a24c;box-shadow:0 22px 65px rgba(168,23,77,.3),inset 0 0 0 5px #fff;text-align:center;color:#5a1832;position:relative}
+.duaCard.show{display:block;animation:pop .7s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:none}}
+.duaCard::before{content:'';position:absolute;inset:9px;border:1.5px dashed rgba(212,162,76,.6);border-radius:18px;pointer-events:none}
+.dHead{font-family:'Great Vibes',cursive;font-size:2rem;color:#b81d58;margin-bottom:4px}
+.dFl{font-size:.8rem;letter-spacing:.3em;color:#d4a24c;margin-bottom:12px}
+.dTxt{font-size:.9rem;line-height:1.9;white-space:pre-line;color:#52162e;margin-bottom:12px;position:relative;z-index:2}
+.dBd{font-family:'Great Vibes',cursive;font-size:1.95rem;color:#d63273;margin-bottom:10px;position:relative;z-index:2}
+.dSig{padding-top:10px;border-top:1px dashed rgba(212,162,76,.55);position:relative;z-index:2}
+.reg{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#96546d;display:block}
+.hanan{font-family:'Great Vibes',cursive;font-size:2.2rem;color:#a8174d;display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <div class="card">
+    <div class="em">🎉🎉 🎈</div>
+    <div class="hbt">HAPPY BIRTHDAY 🎂</div>
+    <div class="mname">MARWA</div>
+    <div class="script">Salgirah Mubarak Ho</div>
+    <div class="plab">🔐 Enter Secret Password</div>
+    <form id="frm">
+      <div class="ibox">
+        <input type="password" id="pass" placeholder="Password..." required>
+        <button type="button" class="eye" id="eye">👁️</button>
+      </div>
+      <button type="submit" class="uBtn">UNLOCK SURPRISE ♥</button>
+    </form>
+    <div class="err" id="err"></div>
+    <div class="wel">
+      <div class="ur">خوش آمدید</div>
+      <div class="wt">WELCOME</div>
+      <div class="wn">🎈🎉 Special Birthday World for Marwa 🎈🎉</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. BOUQUET -->
+<section class="scene" id="s1">
+  <canvas id="bqC"></canvas>
+  <div class="bqT">Bouquet</div>
+  <div class="bqS">TAP FOR SURPRISE ✨</div>
+</section>
+
+<!-- 2. BEAR + ARROW + HEART M -->
+<section class="scene" id="s2">
+  <div class="cl cl1"></div><div class="cl cl2"></div>
+  <svg class="bunt l" viewBox="0 0 140 70"><path d="M0 8 Q70 36 140 6" fill="none" stroke="#d4a24c" stroke-width="2.5"/><polygon points="14,12 38,22 20,48" fill="#ff79a5" stroke="#fff" stroke-width="1.5"/><polygon points="50,24 74,30 58,56" fill="#ffe08a" stroke="#fff" stroke-width="1.5"/><polygon points="86,28 110,28 98,56" fill="#e03274" stroke="#fff" stroke-width="1.5"/><polygon points="116,24 136,16 126,45" fill="#ffa3c4" stroke="#fff" stroke-width="1.5"/></svg>
+  <svg class="bunt r" viewBox="0 0 140 70"><path d="M0 8 Q70 36 140 6" fill="none" stroke="#d4a24c" stroke-width="2.5"/><polygon points="14,12 38,22 20,48" fill="#ff79a5" stroke="#fff" stroke-width="1.5"/><polygon points="50,24 74,30 58,56" fill="#ffe08a" stroke="#fff" stroke-width="1.5"/><polygon points="86,28 110,28 98,56" fill="#e03274" stroke="#fff" stroke-width="1.5"/><polygon points="116,24 136,16 126,45" fill="#ffa3c4" stroke="#fff" stroke-width="1.5"/></svg>
+  <div class="bal bal1"></div><div class="bal bal2"></div>
+  <svg class="meadow" viewBox="0 0 500 110" preserveAspectRatio="none"><path d="M0 55 Q125 20 250 48 T500 42 L500 110 L0 110 Z" fill="#c8ebb5"/><path d="M0 75 Q140 42 280 68 T500 64 L500 110 L0 110 Z" fill="#a9df93"/><circle cx="70" cy="78" r="4.5" fill="#fff"/><circle cx="140" cy="66" r="4" fill="#ff9ebb"/><circle cx="220" cy="80" r="4.5" fill="#fff"/><circle cx="310" cy="70" r="4" fill="#ffe08a"/><circle cx="410" cy="78" r="4.5" fill="#ff9ebb"/></svg>
+  <canvas id="hC"></canvas>
+  <svg class="mSvg" id="mSvg" viewBox="0 0 120 120"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#fff0bd"/><stop offset="100%" stop-color="#e8b84f"/></linearGradient></defs><path d="M20 96 L20 24 L37 24 L60 62 L83 24 L100 24 L100 96 L84 96 L84 52 L62 86 L58 86 L36 52 L36 96 Z" fill="url(#mg)" stroke="#8f1644" stroke-width="4.5" stroke-linejoin="round"/></svg>
+  <svg class="targ" id="targ" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#d4a24c" stroke-width="2.4" stroke-dasharray="5 4"/><circle cx="30" cy="30" r="14" fill="none" stroke="#e03274" stroke-width="2.2"/><circle cx="30" cy="30" r="4.5" fill="#e03274"/></svg>
+  <div class="bear" id="bear">
+    <svg viewBox="0 0 190 215" width="100%" height="100%">
+      <ellipse cx="88" cy="198" rx="56" ry="11" fill="rgba(168,23,77,.16)"/>
+      <ellipse cx="80" cy="158" rx="44" ry="38" fill="#e8b89a"/><ellipse cx="80" cy="162" rx="28" ry="23" fill="#fff3e8"/>
+      <ellipse cx="52" cy="188" rx="17" ry="11" fill="#d4956e"/><ellipse cx="106" cy="188" rx="17" ry="11" fill="#d4956e"/>
+      <circle cx="80" cy="90" r="42" fill="#e8b89a"/>
+      <circle cx="45" cy="54" r="16" fill="#d4956e"/><circle cx="45" cy="54" r="8" fill="#fff2e6"/>
+      <circle cx="115" cy="54" r="16" fill="#d4956e"/><circle cx="115" cy="54" r="8" fill="#fff2e6"/>
+      <circle cx="57" cy="102" r="7.5" fill="#e36d8d" opacity=".55"/><circle cx="103" cy="102" r="7.5" fill="#e36d8d" opacity=".55"/>
+      <circle cx="64" cy="88" r="5.5" fill="#3a121d"/><circle cx="62" cy="86" r="2" fill="#fff"/>
+      <circle cx="96" cy="88" r="5.5" fill="#3a121d"/><circle cx="94" cy="86" r="2" fill="#fff"/>
+      <ellipse cx="80" cy="102" rx="13" ry="9" fill="#fff"/><ellipse cx="80" cy="98" rx="5" ry="3.5" fill="#8f1644"/>
+      <path d="M72 105 Q80 112 88 105" fill="none" stroke="#8f1644" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M124 134 Q158 108 142 72" fill="none" stroke="#b57c24" stroke-width="5" stroke-linecap="round"/>
+      <line x1="124" y1="134" x2="142" y2="72" stroke="#fae7b4" stroke-width="2"/>
+      <ellipse cx="122" cy="138" rx="13" ry="11" fill="#d4956e"/>
+    </svg>
+  </div>
+  <svg class="arBtn" id="arBtn" viewBox="0 0 140 36">
+    <line x1="16" y1="18" x2="116" y2="18" stroke="#9e5a1c" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="136,18 110,7 115,18 110,29" fill="#e03274"/>
+    <polygon points="6,18 22,7 26,18 22,29" fill="#fae7b4"/>
+    <polygon points="18,18 32,9 35,18 32,27" fill="#d4a24c"/>
+  </svg>
+</section>
+
+<!-- 3. CAKE -->
+<section class="scene" id="s3">
+  <div class="cCard">
+    <svg class="knife" viewBox="0 0 90 150"><path d="M18 10 Q48 45 40 105 L26 105 Q12 50 18 10 Z" fill="#f8f4e8" stroke="#d4a24c" stroke-width="2.5"/><rect x="24" y="104" width="18" height="42" rx="6" fill="#8f1644"/></svg>
+    <svg class="cSvg" viewBox="0 0 330 280">
+      <ellipse cx="165" cy="255" rx="145" ry="16" fill="#d4a24c"/><ellipse cx="165" cy="251" rx="126" ry="11" fill="#fff4d8"/>
+      <g class="cWhole">
+        <rect x="34" y="184" width="262" height="64" rx="14" fill="#ffe7f1"/>
+        <path d="M34 196 Q60 178 92 194 Q124 208 165 190 Q206 174 238 192 Q270 206 296 194 L296 184 L34 184 Z" fill="#cf2d70"/>
+        <rect x="34" y="226" width="262" height="7" fill="#d4a24c"/>
+        <rect x="76" y="126" width="178" height="58" rx="12" fill="#fff8fb"/>
+        <path d="M76 140 Q100 122 128 138 Q156 152 165 138 Q178 124 206 138 Q234 152 254 140 L254 126 L76 126 Z" fill="#9a1a4c"/>
+        <rect x="112" y="80" width="106" height="46" rx="10" fill="#fffdf9"/>
+        <path d="M112 90 Q132 76 152 90 Q172 100 192 88 Q208 78 218 90 L218 80 L112 80 Z" fill="#e03274"/>
+        <g transform="translate(165,46)"><circle r="22" fill="#d4a24c" stroke="#fff4d8" stroke-width="2"/><text y="7" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="20" fill="#fff">M</text></g>
+        <text x="165" y="66" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="11" fill="#a8174d">HAPPY BDAY</text>
+        <g class="flame">
+          <rect x="132" y="26" width="9" height="40" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+          <rect x="161" y="16" width="10" height="48" rx="5" fill="#fff" stroke="#d4a24c" stroke-width="1.4"/>
+          <rect x="190" y="26" width="9" height="40" rx="4" fill="#fff" stroke="#e03274" stroke-width="1.4"/>
+          <circle cx="136.5" cy="14" r="6" fill="#ffb703"/><circle cx="166" cy="4" r="7" fill="#ffb703"/><circle cx="194.5" cy="14" r="6" fill="#ffb703"/>
+        </g>
+      </g>
+      <g class="cSplit">
+        <path d="M34 184 L165 184 L165 248 L42 248 Q34 230 34 184 Z" fill="#ffe7f1" transform="translate(-18,4) rotate(-4 165 200)"/>
+        <path d="M165 184 L296 184 Q296 230 288 248 L165 248 Z" fill="#ffe7f1" transform="translate(18,4) rotate(4 165 200)"/>
+        <rect x="156" y="180" width="8" height="66" fill="#fff2bd" transform="translate(-18,4)"/>
+        <rect x="166" y="180" width="8" height="66" fill="#fff2bd" transform="translate(18,4)"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 4. FIREWORKS -->
+<section class="scene" id="s4">
+  <canvas id="fwC"></canvas>
+  <div class="fwT">
+    <div class="fwS">Atishfishah-e-Muhabbat</div>
+    <div class="fwN">MARWA</di
