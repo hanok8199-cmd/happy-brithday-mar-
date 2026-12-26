@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Marwa ♥</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: #14051a;
+  }
+
+  .page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 18px 28px;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+  }
+  .page.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* PAGE 1: FIREWORKS + TITLE + CAKE */
+  #page1 {
+    background: radial-gradient(circle at 50% 25%, #3d1038 0%, #1d0620 55%, #0a020d 100%);
+    color: #fff;
+  }
+
+  #fwCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .topHeader {
+    position: relative;
+    z-index: 5;
+    margin-top: 10px;
+  }
+  .hbScript {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.1rem;
+    color: #ffd6e8;
+    text-shadow: 0 0 20px #ff4d94, 0 0 35px #ff1a75;
+    line-height: 1.1;
+  }
+  .marwaName {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2.3rem;
+    letter-spacing: 0.18em;
+    color: #fae7b4;
+    text-shadow: 0 0 15px rgba(250, 231, 180, 0.7);
+    margin-top: 4px;
+  }
+
+  .bottomCake {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cakeBox {
+    width: 240px;
+    height: 220px;
+    animation: floatCake 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes floatCake {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+  }
+
+  .flame {
+    transform-origin: center bottom;
+    animation: flicker 0.7s infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: scale(1) rotate(-4deg); opacity: 0.9; }
+    to { transform: scale(1.1, 0.92) rotate(4deg); opacity: 1; }
+  }
+
+  .nextBtn {
+    margin-top: 12px;
+    padding: 11px 26px;
+    border-radius: 30px;
+    border: 2px solid #fae7b4;
+    background: linear-gradient(135deg, #e03274, #9a1a4c);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(224, 50, 116, 0.6);
+    animation: pulseBtn 1.5s infinite;
+  }
+  @keyframes pulseBtn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* PAGE 2: DUA CARD */
+  #page2 {
+    background: radial-gradient(circle at 50% 20%, #fffdfb, #ffe6f2 50%, #ffb8d8 100%);
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px 14px;
+  }
+
+  .duaCard {
+    width: min(94vw, 440px);
+    background: linear-gradient(165deg, #fffdfb, #fff0f7);
+    border: 2.5px solid #d4a24c;
+    border-radius: 26px;
+    padding: 28px 20px;
+    box-shadow: 0 20px 55px rgba(168, 23, 77, 0.28), inset 0 0 0 5px #fff;
+    text-align: center;
+    color: #5a1832;
+  }
+
+  .duaTitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3rem;
+    color: #b81d58;
+    margin-bottom: 10px;
+  }
+
+  .duaBody {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: #4f142b;
+    margin-bottom: 16px;
+  }
+
+  .hbLine {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #b81d58;
+    margin-bottom: 14px;
+  }
+
+  .duaFooter {
+    border-top: 1px dashed #d4a24c;
+    padding-top: 12px;
+  }
+  .duaFooter span {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #96546d;
+  }
+  .duaFooter b {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: #a8174d;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: HAPPY BIRTHDAY MARWA + FIREWORKS + CAKE -->
+  <section class="page active" id="page1">
+    <canvas id="fwCanvas"></canvas>
+
+    <div class="topHeader">
+      <div class="hbScript">Happy Birthday</div>
+      <div class="marwaName">MARWA ✨</div>
+    </div>
+
+    <div class="bottomCake">
+      <div class="cakeBox">
+        <svg viewBox="0 0 340 300" width="100%" height="100%">
+          <!-- Plate -->
+          <ellipse cx="170" cy="276" rx="148" ry="16" fill="#d4a24c"/>
+          <ellipse cx="170" cy="272" rx="130" ry="11" fill="#fff4d8"/>
+          <!-- Bottom Tier -->
+          <rect x="34" y="200" width="272" height="68" rx="16" fill="#ffe7f1"/>
+          <path d="M34 212 Q58 194 86 210 Q112 226 142 206 Q170 190 200 208 Q230 226 256 208 Q284 192 306 212 L306 200 L34 200 Z" fill="#cf2d70"/>
+          <!-- Middle Tier -->
+          <rect x="76" y="136" width="188" height="64" rx="14" fill="#fff8fb"/>
+          <path d="M76 150 Q100 132 128 148 Q156 164 170 148 Q186 132 214 148 Q242 164 264 150 L264 136 L76 136 Z" fill="#9a1a4c"/>
+          <!-- Top Tier -->
+          <rect x="114" y="86" width="112" height="50" rx="12" fill="#fffdf9"/>
+          <!-- M Badge -->
+          <circle cx="170" cy="111" r="18" fill="#d4a24c"/>
+          <text x="170" y="117" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="17" fill="#fff">M</text>
+          <!-- Candles -->
+          <rect x="134" y="44" width="8" height="42" rx="4" fill="#ff8fb5"/>
+          <rect x="166" y="34" width="8" height="52" rx="4" fill="#fae7b4"/>
+          <rect x="198" y="44" width="8" height="42" rx="4" fill="#ff8fb5"/>
+          <!-- Flames -->
+          <ellipse class="flame" cx="138" cy="34" rx="6" ry="10" fill="#ffb703"/>
+          <ellipse class="flame" cx="170" cy="23" rx="7" ry="12" fill="#ff9e00"/>
+          <ellipse class="flame" cx="202" cy="34" rx="6" ry="10" fill="#ffb703"/>
+        </svg>
+      </div>
+      <button class="nextBtn" onclick="openDuaPage()">Next: Special Dua 💌</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: DUA PAGE -->
+  <section class="page" id="page2">
+    <div class="duaCard">
+      <div class="duaTitle">Dua-e-Khaas ✨</div>
+      <div class="duaBody">
+        Aaj hum saath nahi hain, lekin meri duayein hamesha aapke saath hain. ❤️ Meri dil se dua hai ke aap hamesha khush rahein, salamat rahein, aapke chehre par hamesha muskurahat rahe aur aapki zindagi khushiyon se bhari rahe. Allah aapki har khwahish poori kare, aapko har gham se door rakhe aur aapki zindagi mein kabhi kisi cheez ki kami na aaye. ❤️🎈
+      </div>
+      <div class="hbLine">Happy Birthday! 🥹❤️</div>
+      <div class="duaFooter">
+        <span>Regards</span>
+        <b>Hanan</b>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // Fireworks Canvas Animation
+  const canvas = document.getElementById('fwCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const colors = ['#ff5d9e', '#ffe08a', '#7ec8ff', '#ff8fb5', '#ffffff', '#c792ff'];
+
+  function createFirework() {
+    const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+    const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 36; i++) {
+      const angle = (Math.PI * 2 * i) / 36;
+      const speed = Math.random() * 3.5 + 1.5;
+      particles.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: color
+      });
+    }
+  }
+
+  function animateFireworks() {
+    ctx.fillStyle = 'rgba(20, 5, 26, 0.2)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.alpha -= 0.016;
+
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+      } else {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFireworks);
+  }
+
+  setInterval(createFirework, 700);
+  createFirework();
+  animateFireworks();
+
+  // Switch to Page 2
+  function openDuaPage() {
+    document.getElementById('page1').classList.remove('active');
+    document.getElementById('page2').classList.add('active');
+  }
+</script>
+</body>
+</html>
